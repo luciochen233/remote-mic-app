@@ -2,6 +2,8 @@ import AppKit
 import Foundation
 
 struct AppIconIdentifier: RawRepresentable, Hashable, Identifiable, Codable {
+    // This fork ships its own artwork (scripts/generate-fork-artwork.swift). The IDs and
+    // file names stay the same as upstream so saved choices and merges keep working.
     static let standard = AppIconIdentifier(rawValue: "standard")
     static let facetedDuck = AppIconIdentifier(rawValue: "faceted-duck")
 

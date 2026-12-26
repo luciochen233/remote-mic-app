@@ -719,7 +719,9 @@ private final class RemoteMicAppDelegate: NSObject, NSApplicationDelegate, NSMen
         menu.addItem(.separator())
         menu.addItem(menuItem("menu.about", action: #selector(showAbout)))
         menu.addItem(versionMenuItem())
-        menu.addItem(menuItem("menu.check_for_updates", action: #selector(checkForUpdates)))
+        if ForkUpdatePolicy.updatesEnabled {
+            menu.addItem(menuItem("menu.check_for_updates", action: #selector(checkForUpdates)))
+        }
         menu.addItem(menuItem("about.support.github", action: #selector(openGitHub)))
         menu.addItem(menuItem("about.support.website", action: #selector(openWebsite)))
         menu.addItem(.separator())
@@ -1077,6 +1079,7 @@ private final class RemoteMicAppDelegate: NSObject, NSApplicationDelegate, NSMen
     }
 
     private func observeUpdatePreferences() {
+        guard ForkUpdatePolicy.updatesEnabled else { return }
         model.settings.$checksForPreReleaseUpdates
             .removeDuplicates()
             .dropFirst()
@@ -1121,6 +1124,10 @@ private final class RemoteMicAppDelegate: NSObject, NSApplicationDelegate, NSMen
     }
 
     private func configureUpdater() {
+        guard ForkUpdatePolicy.updatesEnabled else {
+            AppLogger.shared.write("UPDATE CHECK phase=completed result=disabled reason=fork_has_no_feed")
+            return
+        }
         let checksForPreReleaseUpdates = model.settings.checksForPreReleaseUpdates
         guard checksForPreReleaseUpdates else {
             startUpdaterIfNeeded()
@@ -1129,7 +1136,7 @@ private final class RemoteMicAppDelegate: NSObject, NSApplicationDelegate, NSMen
     }
 
     private func startUpdaterIfNeeded() {
-        guard !updaterStarted else { return }
+        guard ForkUpdatePolicy.updatesEnabled, !updaterStarted else { return }
         updaterController.updater.automaticallyChecksForUpdates =
             UpdateCheckPolicy(
                 checksForPreReleaseUpdates: model.settings.checksForPreReleaseUpdates
@@ -1524,6 +1531,7 @@ private final class RemoteMicAppDelegate: NSObject, NSApplicationDelegate, NSMen
     }
 
     private func performUpdateCheck(_ purpose: UpdateCheckCoordinator.Purpose) {
+        guard ForkUpdatePolicy.updatesEnabled else { return }
         let decision = updateChecks.request(
             purpose,
             sessionInProgress: updaterStarted && updaterController.updater.sessionInProgress

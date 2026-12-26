@@ -81,6 +81,6 @@ BlackHole remains an optional loopback-device choice. This fork includes `script
 
 The virtual microphone design is informed by MiRemoteVoice: a side-by-side BlackHole-derived device reports its actual audio Device as USB transport for broader device support. This fork reimplements that idea as a pinned, source-built BlackHole patch instead of reusing MiRemoteVoice's version-specific binary replacement script.
 
-## RC001 and RC003 product photos
+## RC001 and RC003 remote illustrations
 
-The RC003 product photo bundled as `RC003-remote-photo.png` was supplied by the user on 2026-07-17 for the physical-button mapping interface. The RC001 product photo bundled as `RC001-remote-photo.png` was supplied by the user for the same interface. Both files keep their 1024 x 1536 pixel dimensions; the bundled copies use palette compression only. Copyright and trademark rights in the photos and depicted products remain with their respective owners; the GPL-3.0-only license for the program does not grant additional rights to these images or the Xiaomi marks.
+`RC001-remote-photo.png` and `RC003-remote-photo.png` are simplified drawings made for this fork by `scripts/generate-fork-artwork.swift` and are licensed under GPL-3.0-only. They replace the product photos bundled upstream and contain no manufacturer marks. The file names are kept for compatibility. Xiaomi product names are used only to identify compatible hardware; this project is not affiliated with Xiaomi.

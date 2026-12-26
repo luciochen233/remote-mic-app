@@ -222,4 +222,4 @@ Sparkle `2.9.6` 通过 SwiftPM 嵌入应用。更新源和 EdDSA 公钥位于应
 
 ## 许可与来源
 
-本仓库中的 macOS App、驱动及相关软件代码按 `GPL-3.0-only` 发布；iOS App 已由独立私有仓库维护。macOS App 的 Logo 与 App Icon 按独立的 [Logo 许可](LOGO-LICENSE.md) 管理。ATVV 与 RC003 行为参考 `xxb26553663-star/remote-bridge-hub`，虚拟麦克风驱动基于固定版本 BlackHole 构建；完整归属与限制见 [COPYRIGHT.md](COPYRIGHT.md) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+本仓库中的 macOS App、驱动及相关软件代码按 `GPL-3.0-only` 发布；iOS App 已由独立私有仓库维护。官方 macOS App 的 Logo 与 App Icon 按独立的 [Logo 许可](LOGO-LICENSE.md) 管理；本 Fork 使用自己的图形。ATVV 与 RC003 行为参考 `xxb26553663-star/remote-bridge-hub`，虚拟麦克风驱动基于固定版本 BlackHole 构建；完整归属与限制见 [COPYRIGHT.md](COPYRIGHT.md) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

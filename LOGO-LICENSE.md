@@ -2,6 +2,8 @@
 
 [English](LOGO-LICENSE.en.md)
 
+> **本 Fork 说明（2026-12-26）：** 本仓库是 [HD838A/remote-mic-app](https://github.com/HD838A/remote-mic-app) 的修改版本，已不再包含下文所述的官方品牌资产。所列路径中的文件现为本 Fork 的原创图形，由 [`scripts/generate-fork-artwork.swift`](scripts/generate-fork-artwork.swift) 绘制，与本 Fork 的代码一同按 `GPL-3.0-only` 授权。下文条款由上游版权所有者制定，仍适用于官方资产，包括本仓库 Git 历史中的副本。
+
 Copyright (C) 2026 HD838A. All rights reserved.
 
 ## 适用范围

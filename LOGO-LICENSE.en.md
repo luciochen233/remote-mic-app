@@ -2,6 +2,8 @@
 
 [简体中文](LOGO-LICENSE.md)
 
+> **Note for this fork (2026-12-26):** this is a modified version of [HD838A/remote-mic-app](https://github.com/HD838A/remote-mic-app). It no longer includes the official brand assets described below. The files at the listed paths now contain original artwork made for this fork, drawn by [`scripts/generate-fork-artwork.swift`](scripts/generate-fork-artwork.swift) and licensed under GPL-3.0-only with the rest of the fork's code. The terms below are the upstream owner's and still apply to the official assets, including copies in this repository's Git history.
+
 Copyright (C) 2026 HD838A. All rights reserved.
 
 ## Scope

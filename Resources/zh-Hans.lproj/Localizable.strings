@@ -851,8 +851,8 @@
 "about.preferences.show_status_bar_icon_help" = "如果程序坞 Dock 和顶部菜单栏图标都已关闭，可再次启动无线麦 SayAll 来打开设置";
 "about.preferences.app_icon" = "应用图标";
 "about.preferences.app_icon_help" = "选择在程序坞 Dock、应用切换器和设置窗口中显示的图标";
-"about.preferences.app_icon_standard" = "经典鸭";
-"about.preferences.app_icon_faceted_duck" = "几何鸭";
+"about.preferences.app_icon_standard" = "浅色遥控麦克风";
+"about.preferences.app_icon_faceted_duck" = "深色遥控麦克风";
 "about.preferences.language" = "应用语言";
 "about.page.hero_subtitle" = "集中查看无线语音工作台的版本、偏好与支持信息";
 "about.page.hero_description" = "让遥控器成为随手可用的 Mac 语音与快捷操作入口。";
@@ -898,6 +898,7 @@
 "about.support.title" = "更新与支持";
 "about.version.title" = "版本与更新";
 "about.version.current" = "当前版本";
+"about.version.fork_updates_off" = "此 Fork 已关闭自动更新，因为官方 SayAll 更新会替换当前版本。如需更新，请拉取最新源码后重新构建。";
 "about.version.current_with_build" = "版本 %1$@（Build %2$@）";
 "about.version.latest" = "最新版本";
 "about.version.available" = "可更新";

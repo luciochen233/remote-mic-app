@@ -7732,41 +7732,48 @@ struct SettingsView: View {
                                     Spacer(minLength: 8)
                                 }
 
-                                HStack(spacing: 12) {
-                                    Button(action: checkForUpdates) {
-                                        Label(
-                                            "menu.check_for_updates",
-                                            systemImage: "arrow.triangle.2.circlepath"
-                                        )
-                                    }
-                                    .compatibilityButtonStyle(.standard)
-                                    .fixedSize(horizontal: true, vertical: false)
-
-                                    Spacer(minLength: 12)
-
-                                    Toggle(
-                                        "about.version.check_prerelease",
-                                        isOn: $settings.checksForPreReleaseUpdates
-                                    )
-                                    .toggleStyle(.switch)
-                                    .font(.system(size: 12))
-                                }
-
-                                Divider()
-
-                                updateInformationContent
-                                if case let .available(update) = updateInformation.state {
-                                    HStack {
-                                        Spacer()
+                                if ForkUpdatePolicy.updatesEnabled {
+                                    HStack(spacing: 12) {
                                         Button(action: checkForUpdates) {
-                                            Text(String(
-                                                format: localization.text("about.version.update_to"),
-                                                locale: localization.locale,
-                                                arguments: [update.displayVersion]
-                                            ))
+                                            Label(
+                                                "menu.check_for_updates",
+                                                systemImage: "arrow.triangle.2.circlepath"
+                                            )
                                         }
-                                        .compatibilityButtonStyle(.prominent)
+                                        .compatibilityButtonStyle(.standard)
+                                        .fixedSize(horizontal: true, vertical: false)
+
+                                        Spacer(minLength: 12)
+
+                                        Toggle(
+                                            "about.version.check_prerelease",
+                                            isOn: $settings.checksForPreReleaseUpdates
+                                        )
+                                        .toggleStyle(.switch)
+                                        .font(.system(size: 12))
                                     }
+
+                                    Divider()
+
+                                    updateInformationContent
+                                    if case let .available(update) = updateInformation.state {
+                                        HStack {
+                                            Spacer()
+                                            Button(action: checkForUpdates) {
+                                                Text(String(
+                                                    format: localization.text("about.version.update_to"),
+                                                    locale: localization.locale,
+                                                    arguments: [update.displayVersion]
+                                                ))
+                                            }
+                                            .compatibilityButtonStyle(.prominent)
+                                        }
+                                    }
+                                } else {
+                                    Text("about.version.fork_updates_off")
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)

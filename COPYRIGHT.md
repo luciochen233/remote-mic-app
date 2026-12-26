@@ -19,9 +19,13 @@ Copyright (C) 2026 SayAll contributors
 
 本适配作品的软件代码按 `GPL-3.0-only` 发布。完整许可见 [LICENSE.md](LICENSE.md)，第三方来源和归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
+## 本 Fork
+
+本仓库是 [HD838A/remote-mic-app](https://github.com/HD838A/remote-mic-app) 的修改版本，自 2026-12-21 起进行修改，包括新增备用麦克风模式、以原创图形替换 App 图标和遥控器图片，以及关闭官方更新源。本仓库不是官方 SayAll 发行版本。替换后的图形按 `GPL-3.0-only` 授权，源文件为 [`scripts/generate-fork-artwork.swift`](scripts/generate-fork-artwork.swift)。
+
 ## App Logo
 
-以下 App Logo 是独立的专有品牌资产，不属于 `GPL-3.0-only` 授权范围：
+本节其余内容是上游对官方 Logo 的声明，本 Fork 已不再包含该 Logo。以下 App Logo 是独立的专有品牌资产，不属于 `GPL-3.0-only` 授权范围：
 
 - `Resources/AppIcon.png`；
 - `Resources/AppIcon.icns`；

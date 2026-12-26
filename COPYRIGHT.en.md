@@ -19,9 +19,13 @@ This project adds:
 
 The software code in this adaptation is released under GPL-3.0-only. See [LICENSE.md](LICENSE.md) for the complete license and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party sources and attribution.
 
+## This fork
+
+This repository is a modified version of [HD838A/remote-mic-app](https://github.com/HD838A/remote-mic-app), changed from 2026-12-21 onward. Among other changes, it adds backup microphone modes, replaces the app icons and remote pictures with original artwork, and turns off the official update feed. It is not an official SayAll release. The replacement artwork is GPL-3.0-only; its source is [`scripts/generate-fork-artwork.swift`](scripts/generate-fork-artwork.swift).
+
 ## App Logo
 
-The following app-logo assets are separate proprietary brand assets and are not covered by GPL-3.0-only:
+The rest of this section is the upstream notice for the official logo, which this fork no longer includes. The following app-logo assets are separate proprietary brand assets and are not covered by GPL-3.0-only:
 
 - Resources/AppIcon.png
 - Resources/AppIcon.icns

@@ -25,7 +25,11 @@
 
 ## 用例 1A：App 图标选择与资源缺失回退
 
-资源基线：`faceted-duck.png` 为 Apple Silicon 与 Intel 共用的 `1024 × 1024` RGBA PNG，SHA-256 `569101880e6c10654fdc9eec208cd104a3f5eefb9ae32d8a3fe981620a84da5a`。构建和验证不得缩放、重新压缩或改写该文件，四角必须保持透明。
+> 本 Fork（2026-12-26）：两个图标已替换为原创图形，稳定标识和文件名不变。下文“几何鸭”/v2 对应“深色遥控麦克风”（`faceted-duck`，默认），“经典鸭”对应“浅色遥控麦克风”（`standard`）；下文日期较早的验证记录针对上游旧图标。
+>
+> 本 Fork 关闭了官方更新源（`ForkUpdatePolicy`）：启动后不得访问更新 feed，菜单和设置页不得出现“检查更新”、预发布开关或更新圆点，设置页显示“已关闭自动更新”的说明。出现官方版本更新提示即为失败。
+
+资源基线：`faceted-duck.png` 为 Apple Silicon 与 Intel 共用的 `1024 × 1024` RGBA PNG，SHA-256 `f7a242b46cb7873ee812c20124081e7fce6e96e9ffcd54eb9747d2a7fe5c0784`。构建和验证不得缩放、重新压缩或改写该文件，四角必须保持透明。
 
 1. 在设置页打开“通用 → 应用图标”，检查两个只显示图形、不显示名称文字的选项；使用旁白时应分别读出“经典鸭”和“几何鸭”。
 2. 分别构建 Apple Silicon 与 Intel 版本；两种架构都应加载 `Resources/AppIcons/faceted-duck.png`，并在设置中使用同一个稳定标识 `faceted-duck`。
