@@ -2117,6 +2117,13 @@ struct OnboardingFlowTests {
         #expect(autoSource.contains(".frame(width: OnboardingStyle.voiceToolColumnWidth, alignment: .leading)"))
         #expect(viewSource.contains("OnboardingStyle.inputSourceListMaxVisibleRows"))
         #expect(viewSource.contains("OnboardingStyle.voiceToolColumnWidth"))
+        #expect(viewSource.contains("static let voiceToolColumnWidth: CGFloat = 380"))
+        let headerStart = try #require(viewSource.range(of: "private func onboardingPageHeader("))
+        let headerEnd = try #require(viewSource.range(
+            of: "private var voiceToolContent",
+            range: headerStart.upperBound..<viewSource.endIndex
+        ))
+        #expect(!viewSource[headerStart.lowerBound..<headerEnd.lowerBound].contains("voiceToolColumnWidth"))
         #expect(viewSource.contains("NSEvent.addLocalMonitorForEvents"))
         #expect(viewSource.contains("inputSourceDropdownWindowFrame.contains(location)"))
         #expect(viewSource.contains("voiceToolCard(for: tool)\n                        if showsAutoSwitch {\n                            automaticInputSourceCard"))
@@ -2137,8 +2144,13 @@ struct OnboardingFlowTests {
         #expect(viewSource.contains("voice-tool.auto-source"))
         #expect(viewSource.contains("voice-tool.auto-restore"))
         #expect(viewSource.contains("model.setAutomaticInputSourceSwitchEnabled"))
+        #expect(viewSource.contains("model.applyAutomaticInputSourceSwitchDefaultIfNeeded"))
         #expect(viewSource.contains("model.setAutomaticInputSourceTargetID"))
         #expect(viewSource.contains("model.setRestorePreviousInputSourceEnabled"))
+        #expect(viewSource.contains("voice_input.auto_switch.target_label"))
+        #expect(!viewSource.contains("voice_input.auto_switch.target\")"))
+        #expect(viewSource.contains("voice_input.auto_switch.failed_hint_target_label"))
+        #expect(!viewSource.contains("voice_input.auto_switch.failed_hint\")"))
         #expect(viewSource.contains("SystemInputSourceCatalog.selectableKeyboardSources()"))
         #expect(viewSource.contains("OnboardingInputSourceSwitcher.currentInputSourceID()"))
         #expect(viewSource.contains("automaticInputSourceConfigurationValid"))
@@ -2933,6 +2945,54 @@ struct OnboardingFlowTests {
         #expect(!chinese.contains("重新核对上面的语音输入方式、全局唤起和麦克风设置"))
     }
 
+    @Test func onboardingAutoSwitchCopyUsesSharedVoiceInputSourceLabel() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let viewSource = try String(
+            contentsOf: root.appendingPathComponent("Sources/RemoteMic/OnboardingView.swift"),
+            encoding: .utf8
+        )
+        let settingsSource = try String(
+            contentsOf: root.appendingPathComponent("Sources/RemoteMic/VoiceInputSettingsView.swift"),
+            encoding: .utf8
+        )
+        let chinese = try String(
+            contentsOf: root.appendingPathComponent("Resources/zh-Hans.lproj/Localizable.strings"),
+            encoding: .utf8
+        )
+        let english = try String(
+            contentsOf: root.appendingPathComponent("Resources/en.lproj/Localizable.strings"),
+            encoding: .utf8
+        )
+        // 两个页面必须引用同一个「语音输入法」标签与失败提示，不能再各自维护目标输入法文案。
+        for source in [viewSource, settingsSource] {
+            #expect(source.contains("voice_input.auto_switch.target_label"))
+            #expect(source.contains("voice_input.auto_switch.failed_hint_target_label"))
+            #expect(!source.contains("voice_input.auto_switch.target\")"))
+            #expect(!source.contains("voice_input.auto_switch.failed_hint\")"))
+        }
+        #expect(chinese.contains("\"voice_input.auto_switch.target_label\" = \"语音输入法\";"))
+        #expect(english.contains("\"voice_input.auto_switch.target_label\" = \"Voice input source\";"))
+        #expect(chinese.contains(
+            "\"onboarding.voice_tool.guide.input_source_hint\" = \"请选择可用的语音输入法\";"
+        ))
+        #expect(english.contains(
+            "\"onboarding.voice_tool.guide.input_source_hint\" = \"Choose an available voice input source\";"
+        ))
+        #expect(chinese.contains(
+            "\"onboarding.voice_test.configuration.input_method_auto_switch_checkbox\" = \"语音输入前会自动切换到语音输入法；我已确认语音输入工具可以正常使用\";"
+        ))
+        #expect(english.contains(
+            "\"onboarding.voice_test.configuration.input_method_auto_switch_checkbox\" = \"Auto-switch changes to the voice input source before voice input; I confirmed Voice Input Tool is ready to use\";"
+        ))
+        #expect(!chinese.contains("\"voice_input.auto_switch.target\""))
+        #expect(!english.contains("\"voice_input.auto_switch.target\""))
+        #expect(!chinese.contains("\"voice_input.auto_switch.failed_hint\""))
+        #expect(!english.contains("\"voice_input.auto_switch.failed_hint\""))
+    }
+
     @Test func voiceTestDropsKeysNoViewEverRendered() throws {
         let root = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
@@ -3718,16 +3778,21 @@ struct OnboardingFlowTests {
         )
         defer { fixture.close() }
         #expect(fixture.probe.actions["voice-tool.auto-switch"] != nil)
-        #expect(fixture.probe.actions["voice-tool.auto-target"] == nil)
-        #expect(!fixture.settings.automaticInputSourceSwitchEnabled)
-        #expect(fixture.settings.automaticInputSourceTargetID == nil)
+        #expect(fixture.probe.actions["voice-tool.auto-target"] != nil)
+        #expect(fixture.settings.automaticInputSourceSwitchEnabled)
+        #expect(fixture.settings.automaticInputSourceTargetID == "com.example.input.doubao")
+        #expect(fixture.probe.toggleValues["voice-tool.auto-restore"] == true)
 
-        // 开启时复用现有 model 方法，并把当前系统输入法作为默认目标。
+        // 关闭后清空目标，再次开启时复用共享 model 方法预填当前系统输入法。
+        fixture.probe.invoke("voice-tool.auto-switch")
+        fixture.settleLayout()
+        #expect(!fixture.settings.automaticInputSourceSwitchEnabled)
+        fixture.model.setAutomaticInputSourceTargetID(nil)
+        fixture.settleLayout()
         fixture.probe.invoke("voice-tool.auto-switch")
         fixture.settleLayout()
         #expect(fixture.settings.automaticInputSourceSwitchEnabled)
         #expect(fixture.settings.automaticInputSourceTargetID == "com.example.input.doubao")
-        #expect(fixture.probe.toggleValues["voice-tool.auto-restore"] == true)
         #expect(fixture.probe.actions["voice-tool.auto-target"] != nil)
 
         for index in 0...3 {
@@ -5144,13 +5209,20 @@ struct OnboardingFlowTests {
         #expect(voiceTool.probe.openedURLs.last?.absoluteString ==
             "x-apple.systempreferences:com.apple.Keyboard-Settings.extension")
         #expect(voiceTool.probe.actions.keys.contains("voice-tool.auto-switch"))
-        #expect(!voiceTool.probe.actions.keys.contains("voice-tool.auto-target"))
+        #expect(voiceTool.probe.actions.keys.contains("voice-tool.auto-target"))
+        #expect(voiceTool.settings.automaticInputSourceSwitchEnabled)
+        #expect(voiceTool.settings.automaticInputSourceTargetID == "com.example.input.doubao")
+        #expect(voiceTool.probe.toggleValues["voice-tool.auto-restore"] == true)
+        invoke("voice-tool.auto-switch", on: voiceTool)
+        voiceTool.settleLayout()
+        #expect(!voiceTool.settings.automaticInputSourceSwitchEnabled)
+        voiceTool.model.setAutomaticInputSourceTargetID(nil)
+        voiceTool.settleLayout()
         invoke("voice-tool.auto-switch", on: voiceTool)
         voiceTool.settleLayout()
         #expect(voiceTool.settings.automaticInputSourceSwitchEnabled)
         #expect(voiceTool.settings.automaticInputSourceTargetID == "com.example.input.doubao")
         #expect(voiceTool.probe.actions.keys.contains("voice-tool.auto-target"))
-        #expect(voiceTool.probe.toggleValues["voice-tool.auto-restore"] == true)
         invoke("voice-tool.auto-target", on: voiceTool)
         voiceTool.settleLayout()
         invoke("voice-tool.auto-source.0", on: voiceTool)

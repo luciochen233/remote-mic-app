@@ -46,7 +46,7 @@ private enum OnboardingStyle {
     static let iconBadgeSize: CGFloat = 32
     static let iconBadgeCornerRadius: CGFloat = 9
     static let iconBadgeBackgroundOpacity: CGFloat = 0.10
-    static let voiceToolColumnWidth: CGFloat = 300
+    static let voiceToolColumnWidth: CGFloat = 380
     static let inputSourceListMaxVisibleRows = 6
 }
 
@@ -1528,7 +1528,7 @@ struct OnboardingView: View {
             }
 
             HStack(alignment: .center, spacing: 8) {
-                Text(verbatim: localization.text("voice_input.auto_switch.target"))
+                Text(verbatim: localization.text("voice_input.auto_switch.target_label"))
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 8)
@@ -1565,7 +1565,7 @@ struct OnboardingView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(blocked)
-                    .accessibilityLabel(localization.text("voice_input.auto_switch.target"))
+                    .accessibilityLabel(localization.text("voice_input.auto_switch.target_label"))
                     .accessibilityValue(automaticInputSourceTargetDisplayText)
                     .accessibilityAddTraits(isInputSourceListExpanded ? .isSelected : [])
                     .background(
@@ -1741,7 +1741,7 @@ struct OnboardingView: View {
             return localization.text("voice_input.auto_switch.unavailable_hint")
         }
         if model.automaticInputSourceSwitchFailed {
-            return localization.text("voice_input.auto_switch.failed_hint")
+            return localization.text("voice_input.auto_switch.failed_hint_target_label")
         }
         return nil
     }
@@ -1841,12 +1841,11 @@ struct OnboardingView: View {
         }
 
         refreshInputSourceState()
-        model.setAutomaticInputSourceSwitchEnabled(true)
-        if settings.automaticInputSourceTargetID == nil,
-           let currentID = currentInputSourceID,
-           availableInputSources.contains(where: { $0.id == currentID }) {
-            model.setAutomaticInputSourceTargetID(currentID)
-        }
+        model.setAutomaticInputSourceSwitchEnabled(
+            true,
+            currentInputSourceID: currentInputSourceID,
+            availableInputSourceIDs: Set(availableInputSources.map(\.id))
+        )
     }
 
     private func selectAutomaticInputSource(_ source: SystemInputSource) {
@@ -5106,6 +5105,10 @@ struct OnboardingView: View {
             refreshVoiceToolAvailability()
             refreshSystemFunctionKeyUsage()
             refreshInputSourceState()
+            model.applyAutomaticInputSourceSwitchDefaultIfNeeded(
+                currentInputSourceID: currentInputSourceID,
+                availableInputSourceIDs: Set(availableInputSources.map(\.id))
+            )
             if settings.onboardingVoiceTool != .other {
                 isInputSourceListExpanded = false
             }
